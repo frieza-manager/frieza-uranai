@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フリーザ課長の占い館｜宇宙第7本部地球専門課所属</title>
+  <meta name="description" content="占星術11年。惑星の動きであなたの運勢を読み解く。週間占い・個別診断受付中。">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8cc7a;
+      --dark: #0a0a12;
+      --dark2: #0f0f1e;
+      --dark3: #16162a;
+      --purple: #2a1a4e;
+      --purple-light: #4a2a7e;
+      --text: #e8e0d0;
+      --text-muted: #9a8fa0;
+    }
+
+    body {
+      background-color: var(--dark);
+      color: var(--text);
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'ヒラギノ明朝 ProN', serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* 星空背景 */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(42,26,78,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(20,10,50,0.6) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(30,15,60,0.3) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--d, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--min-op, 0.3); transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* ヘッダー */
+    header {
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6,6,14,0.88) 0%, rgba(6,6,14,0.6) 45%, rgba(6,6,14,0.05) 100%);
+    }
+
+    .hero-text {
+      position: absolute;
+      z-index: 2;
+      left: 22%;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 340px;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .site-title {
+      font-size: clamp(24px, 6vw, 36px);
+      color: var(--text);
+      letter-spacing: 0.1em;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .site-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+    }
+
+    .hero-btn {
+      font-size: 13px;
+      padding: 12px 22px;
+    }
+
+    /* ナビ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,18,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      list-style: none;
+      overflow-x: auto;
+      padding: 0 10px;
+      scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar { display: none; }
+
+    nav a {
+      display: block;
+      padding: 14px 16px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    /* セクション共通 */
+    section {
+      position: relative;
+      z-index: 10;
+      padding: 60px 20px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(20px, 5vw, 26px);
+      text-align: center;
+      color: var(--text);
+      margin-bottom: 32px;
+      letter-spacing: 0.1em;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 16px auto 0;
+    }
+
+    /* プロフィール */
+    #about {
+      background: linear-gradient(180deg, transparent, rgba(42,26,78,0.15), transparent);
+    }
+
+    .profile-card {
+      background: rgba(22,22,42,0.8);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      font-size: 64px;
+      margin-bottom: 16px;
+      display: block;
+      filter: drop-shadow(0 0 16px rgba(201,168,76,0.4));
+    }
+
+    .profile-name {
+      font-size: 22px;
+      color: var(--gold);
+      margin-bottom: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    .profile-handle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .profile-badges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold-light);
+      font-size: 11px;
+      padding: 8px 4px;
+      border-radius: 20px;
+      letter-spacing: 0.03em;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.4;
+    }
+
+    .profile-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 2;
+      text-align: left;
+    }
+
+    .profile-text em {
+      color: var(--text);
+      font-style: normal;
+    }
+
+    /* 占いメニュー */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .menu-card {
+      background: rgba(22,22,42,0.8);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+
+    .menu-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-2px);
+    }
+
+    .menu-card.featured {
+      grid-column: 1 / -1;
+      border-color: rgba(201,168,76,0.3);
+      background: rgba(42,26,78,0.4);
+    }
+
+    .menu-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .menu-name {
+      font-size: 14px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .menu-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .menu-price {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    /* 週間占いへの誘導 */
+    .weekly-banner {
+      background: linear-gradient(135deg, rgba(42,26,78,0.6), rgba(22,22,42,0.8));
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .weekly-banner .week-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+
+    .weekly-banner h3 {
+      font-size: 18px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .weekly-banner p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .zodiac-list {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px 4px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .zodiac-item {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* CTAボタン */
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b6914, var(--gold));
+      color: var(--dark);
+      font-weight: bold;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 28px rgba(201,168,76,0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.1);
+    }
+
+    .btn-block { width: 100%; display: block; }
+
+    /* 個別診断フォーム */
+    #consultation {
+      background: linear-gradient(180deg, transparent, rgba(42,26,78,0.1), transparent);
+    }
+
+    .form-card {
+      background: rgba(22,22,42,0.9);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 12px;
+      padding: 32px 24px;
+    }
+
+    .form-intro {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 2;
+      text-align: center;
+    }
+
+    .form-intro strong {
+      color: var(--gold-light);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .form-label .required {
+      color: #e06060;
+      margin-left: 4px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: rgba(10,10,18,0.8);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 6px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+      -webkit-appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: rgba(201,168,76,0.6);
+      background: rgba(15,15,30,0.9);
+    }
+
+    .form-select option { background: var(--dark2); }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .divination-types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .divination-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(10,10,18,0.6);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 6px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .divination-option:hover { border-color: rgba(201,168,76,0.4); }
+
+    .divination-option input[type="checkbox"] {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+    }
+
+    .divination-option label {
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .submit-area {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .submit-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* Threadsへの誘導 */
+    .threads-banner {
+      background: rgba(16,16,28,0.9);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .threads-banner h3 {
+      font-size: 16px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .threads-banner p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.9;
+    }
+
+    /* 占い師の言葉 */
+    .quote-block {
+      position: relative;
+      background: rgba(42,26,78,0.25);
+      border-left: 3px solid var(--gold);
+      padding: 24px 24px 24px 28px;
+      border-radius: 0 8px 8px 0;
+      margin: 32px 0;
+    }
+
+    .quote-block p {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 2;
+      font-style: italic;
+    }
+
+    .quote-block cite {
+      display: block;
+      font-size: 12px;
+      color: var(--gold);
+      margin-top: 12px;
+      font-style: normal;
+      text-align: right;
+    }
+
+    /* FAQ */
+    .faq-list { list-style: none; }
+
+    .faq-item {
+      background: rgba(22,22,42,0.6);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--gold-light);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-q::after {
+      content: '＋';
+      color: var(--gold);
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-q::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      padding: 0 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 20px 16px;
+    }
+
+    /* フッター */
+    footer {
+      position: relative;
+      z-index: 10;
+      background: rgba(6,6,12,0.95);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 40px 20px 60px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .footer-name {
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .footer-tagline {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.15em;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(154,143,160,0.5);
+    }
+
+    /* スマホ対応 */
+    @media (max-width: 600px) {
+      body { word-break: keep-all; overflow-wrap: break-word; }
+
+      .zodiac-list {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px 8px;
+      }
+
+      .zodiac-item {
+        font-size: 12px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-card.featured {
+        grid-column: 1;
+      }
+
+      .menu-card {
+        padding: 20px 16px;
+      }
+
+
+      .hero {
+        display: block;
+        position: relative;
+      }
+
+      .hero-bg {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        object-position: right top;
+      }
+
+      .hero-overlay {
+        background: linear-gradient(180deg, rgba(6,6,14,0.5) 0%, rgba(6,6,14,0.85) 60%, rgba(6,6,14,1) 100%);
+      }
+
+      .hero-text {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        padding: 20px 20px 28px;
+        max-width: 100%;
+        text-align: center;
+        background: var(--dark);
+      }
+
+      .hero-btn {
+        width: 100%;
+        display: block;
+      }
+
+      nav ul {
+        justify-content: flex-start;
+        gap: 0;
+      }
+
+      nav a {
+        padding: 12px 12px;
+        font-size: 11px;
+      }
+    }
+
+    /* セパレーター */
+    .cosmic-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 auto 40px;
+      max-width: 300px;
+    }
+
+    .cosmic-divider::before,
+    .cosmic-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3));
+    }
+
+    .cosmic-divider::after {
+      background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent);
+    }
+
+    .cosmic-divider span {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    /* スクロールアニメーション */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* フロートCTA */
+    .float-cta {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: calc(100% - 40px);
+      max-width: 400px;
+      display: none;
+    }
+
+    .float-cta.show { display: block; }
+
+    .float-cta .btn {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 20px rgba(201,168,76,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 星空 -->
+  <div class="stars" id="stars"></div>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="hero">
+      <img src="images/hero.jpg" alt="フリーザ課長の占い館" class="hero-bg" onerror="this.src='images/hero.png'">
+      <div class="hero-overlay"></div>
+      <div class="hero-text">
+        <p class="hero-label">占星術歴11年</p>
+        <h1 class="site-title">フリーザ課長の<br>占いの館</h1>
+        <p class="site-subtitle">宇宙第7本部　地球専門課所属</p>
+        <a href="#consultation" class="btn btn-primary hero-btn">✨ 個別診断を申し込む</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ナビ -->
+  <nav>
+    <ul>
+      <li><a href="#about">占い師について</a></li>
+      <li><a href="#menu">占いメニュー</a></li>
+      <li><a href="#weekly">週間占い</a></li>
+      <li><a href="#consultation">個別診断</a></li>
+      <li><a href="#astrology">占星術とは</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ul>
+  </nav>
+
+  <!-- プロフィール -->
+  <section id="about">
+    <span class="section-label">ABOUT</span>
+    <h2 class="section-title">占い師について</h2>
+
+    <div class="profile-card fade-in">
+      <img src="images/avatar.jpg" alt="フリーザ課長" class="profile-avatar" style="width:120px; height:120px; border-radius:50%; object-fit:cover; object-position:center top; border:2px solid rgba(201,168,76,0.4); display:block; margin:0 auto 16px;">
+      <p class="profile-name">フリーザ課長</p>
+      <p class="profile-handle">@frieza_jr.manager</p>
+      <div class="profile-badges">
+        <span class="badge">占星術歴11年</span>
+        <span class="badge">Threads 1万フォロワー</span>
+        <span class="badge">ホールサイン法</span>
+      </div>
+      <p class="profile-text">
+        <em>わたしは地球にやってきて、地球人の生活を体験している存在です。</em><br>
+        なぜか…課長に昇進しました…ふふふ。<br><br>
+        11年前から学んでいる占星術。惑星の動きと人の運勢の関係を読み解く、数千年前から受け継がれてきた宇宙の法則です。<br><br>
+        <em>難しい言葉は使いません。あなたの星座に何が起きているのかを、正直に、具体的にお伝えします。</em>ホーホッホホ。
+      </p>
+    </div>
+
+    <div class="quote-block fade-in">
+      <p>「占いは、あなたの人生を決めるものではありません。<br>ただ…星の配置を知っていると、波に乗れるタイミングが見えるのですよ…ふふふ」</p>
+      <cite>— フリーザ課長</cite>
+    </div>
+  </section>
+
+  <!-- 占いメニュー -->
+  <section id="menu">
+    <span class="section-label">MENU</span>
+    <h2 class="section-title">占いメニュー</h2>
+
+    <div class="menu-grid fade-in">
+      <div class="menu-card featured">
+        <span class="menu-icon">⭐</span>
+        <p class="menu-name">フリーザ課長の週間占星術</p>
+        <p class="menu-desc">12星座それぞれの週間運勢を詳細に分析。<br>天体背景・曜日別運勢・仕事・恋愛・金運・健康・課長からの一言アドバイスまで。</p>
+        <span class="menu-price">note にて公開中</span>
+      </div>
+      <div class="menu-card">
+        <span class="menu-icon">🌙</span>
+        <p class="menu-name">無料<br>Threads投稿</p>
+        <p class="menu-desc">毎週の星の動きや注意日を無料でお届け</p>
+      </div>
+      <div class="menu-card">
+        <span class="menu-icon">✨</span>
+        <p class="menu-name">個別診断</p>
+        <p class="menu-desc">あなただけのホロスコープを読み解きます</p>
+        <span class="menu-price">無料・人数限定で受付中</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 週間占い -->
+  <section id="weekly">
+    <span class="section-label">WEEKLY HOROSCOPE</span>
+    <h2 class="section-title">今週の星座占い</h2>
+
+    <div class="weekly-banner fade-in">
+      <p class="week-label">2026年 6月22日〜6月28日</p>
+      <h3>火星×木星セクスタイル<br>行動した分だけ結果が返ってくる週</h3>
+      <p>各星座の詳細な週間運勢をnoteにて公開中です。<br>天体背景から読み解く、あなただけの運勢レポート。</p>
+      <div class="zodiac-list">
+        <span class="zodiac-item">♈牡羊座</span>
+        <span class="zodiac-item">♉牡牛座</span>
+        <span class="zodiac-item">♊双子座</span>
+        <span class="zodiac-item">♋蟹座</span>
+        <span class="zodiac-item">♌獅子座</span>
+        <span class="zodiac-item">♍乙女座</span>
+        <span class="zodiac-item">♎天秤座</span>
+        <span class="zodiac-item">♏蠍座</span>
+        <span class="zodiac-item">♐射手座</span>
+        <span class="zodiac-item">♑山羊座</span>
+        <span class="zodiac-item">♒水瓶座</span>
+        <span class="zodiac-item">♓魚座</span>
+      </div>
+      <a href="https://note.com/frieza_manager" class="btn btn-primary" target="_blank" rel="noopener">noteで読む　→</a>
+    </div>
+
+    <div class="threads-banner fade-in">
+      <h3>📱 Threadsでも随時更新中</h3>
+      <p>今週の注意日・ラッキー情報・星の動きを<br>Threadsで無料発信しています。<br>フォローするだけで毎週の運勢が届きます。</p>
+      <a href="https://www.threads.net/@frieza_jr.manager" class="btn btn-outline" target="_blank" rel="noopener">Threadsをフォローする</a>
+    </div>
+  </section>
+
+  <!-- 個別診断 -->
+  <section id="consultation">
+    <span class="section-label">PERSONAL READING</span>
+    <h2 class="section-title">個別診断のご依頼</h2>
+
+    <div class="form-card fade-in">
+
+      <!-- ===== 一時停止バナー（再開時はここを削除してformAreaのコメントアウトを外す） ===== -->
+      <div style="text-align:center; padding: 12px 0 28px;">
+        <p style="font-size:32px; margin-bottom:16px;">🌙</p>
+        <p style="font-size:10px; letter-spacing:0.3em; color:var(--gold); margin-bottom:12px;">IMPORTANT NOTICE</p>
+        <p style="font-size:18px; color:var(--gold-light); font-weight:bold; letter-spacing:0.03em; margin-bottom:16px;">現在、新規のお申し込みを<br>一時停止しています</p>
+        <div style="width:40px; height:1px; background:rgba(201,168,76,0.4); margin:0 auto 16px;"></div>
+        <p style="font-size:13px; color:var(--text-muted); line-height:2.2; word-break:keep-all; overflow-wrap:break-word;">多数のお申し込みをいただいたため、<br>新規受付を一時停止しております。<br>再開の際は Threads にてお知らせします…ふふふ</p>
+        <div style="margin-top:24px;">
+          <a href="https://www.threads.net/@frieza_jr.manager" target="_blank" rel="noopener" class="btn btn-outline" style="font-size:13px; padding:12px 24px;">📱 Threads をフォローして再開を待つ</a>
+        </div>
+      </div>
+      <!-- ===== /一時停止バナー ===== -->
+
+      <!--
+      ===== 再開時：ここから下のコメントアウトを外す =====
+
+      <div style="background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(42,26,78,0.35) 100%); border: 1px solid rgba(201,168,76,0.45); border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; text-align: center; position: relative; overflow: hidden;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background: linear-gradient(90deg, transparent, var(--gold), transparent);"></div>
+        <p style="font-size:10px; letter-spacing:0.3em; color:var(--gold); margin-bottom:8px;">LIMITED OFFER</p>
+        <p style="font-size:18px; color:var(--gold-light); font-weight:bold; letter-spacing:0.05em; margin-bottom:10px;">✨ 無料個別診断　受付中</p>
+        <p style="font-size:12px; color:var(--text-muted); line-height:2;">人数限定での無料診断です。<br>お申し込みはお早めに…ふふふ</p>
+        <div style="width:40px; height:1px; background:rgba(201,168,76,0.4); margin:12px auto;"></div>
+        <p style="font-size:11px; color:var(--gold); letter-spacing:0.05em; margin-bottom:6px;">【お申し込み条件】下記2つ両方のフォローが必要です</p>
+        <p style="font-size:12px; color:var(--text-muted); line-height:2.2;">📱 <a href="https://www.threads.net/@frieza_jr.manager" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:none;">Threads（@frieza_jr.manager）</a>をフォロー<br>📝 <a href="https://note.com/frieza_manager" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:none;">note（フリーザ課長）</a>をフォロー<br><span style="display:block; font-size:11px; color:rgba(154,143,160,0.7); margin-top:6px; line-height:1.7; word-break: keep-all; overflow-wrap: break-word;">※どちらか一方のみの場合は<br>お申し込みをお断りする場合があります</span></p>
+        <div style="position:absolute; bottom:0; left:0; right:0; height:2px; background: linear-gradient(90deg, transparent, var(--gold), transparent);"></div>
+      </div>
+      <p class="form-intro">
+        あなたの生年月日・出生時間をもとに<br>
+        <strong>ホロスコープを読み解きます。</strong><br><br>
+        仕事・恋愛・人生の転機など、<br>
+        今のあなたに必要なことを星から読み取ります。<br><br>
+        フォーム送信後、5営業日以内に<br>メールアドレス宛にご連絡します…ふふふ
+      </p>
+
+      ===== /再開時 =====
+      -->
+
+      <div id="formArea" style="display:none;">
+      <div id="formSuccess" style="display:none; text-align:center; padding:40px 20px;">
+        <p style="font-size:32px; margin-bottom:16px;">✨</p>
+        <p style="font-size:18px; color:var(--gold); margin-bottom:12px;">お申し込みありがとうございます</p>
+        <p style="font-size:14px; color:var(--text-muted); line-height:2;">5営業日以内に<br>メールアドレス宛にご連絡いたします…ホーホッホホ</p>
+      </div>
+      <form id="consultForm">
+
+        <div class="form-group">
+          <label class="form-label">お名前（ニックネーム可）<span class="required">*</span></label>
+          <input type="text" class="form-input" name="entry.1926390291" placeholder="例：フリーザ課長" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">生年月日<span class="required">*</span></label>
+          <input type="date" class="form-input" name="entry.849202897" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">出生時間</label>
+          <input type="time" class="form-input" name="entry.985874829">
+          <p class="form-note">※わからない場合は空欄で構いません</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">出生地（都道府県）</label>
+          <input type="text" class="form-input" name="entry.1655328894" placeholder="例：東京都">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ご相談内容<span class="required">*</span></label>
+          <div class="divination-types">
+            <div class="divination-option">
+              <input type="checkbox" id="work" name="entry.650346184" value="仕事">
+              <label for="work">仕事</label>
+            </div>
+            <div class="divination-option">
+              <input type="checkbox" id="love" name="entry.650346184" value="恋愛">
+              <label for="love">恋愛</label>
+            </div>
+            <div class="divination-option">
+              <input type="checkbox" id="money" name="entry.650346184" value="金運">
+              <label for="money">金運</label>
+            </div>
+            <div class="divination-option">
+              <input type="checkbox" id="human" name="entry.650346184" value="人間関係">
+              <label for="human">人間関係</label>
+            </div>
+            <div class="divination-option">
+              <input type="checkbox" id="health" name="entry.650346184" value="健康">
+              <label for="health">健康</label>
+            </div>
+            <div class="divination-option">
+              <input type="checkbox" id="other" name="entry.650346184" value="__other_option__">
+              <label for="other">その他</label>
+            </div>
+          </div>
+          <input type="text" class="form-input" name="entry.650346184.other_option_response" placeholder="その他の場合はこちらに記載" style="margin-top:8px;">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">詳しい相談内容・気になっていること</label>
+          <textarea class="form-textarea" name="entry.1113909155" placeholder="今どんな状況で、何が気になっているか、できるだけ具体的に教えてください…ふふふ"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">メールアドレス<span class="required">*</span></label>
+          <input type="email" class="form-input" name="entry.1798701863" placeholder="例：example@gmail.com" required>
+          <p class="form-note">※診断結果のご連絡先として使用します。</p>
+        </div>
+
+        <div class="submit-area">
+          <button type="submit" class="btn btn-primary btn-block">診断を申し込む　→</button>
+          <p class="submit-note">送信後、5営業日以内に<br>メールアドレス宛にご連絡いたします。</p>
+        </div>
+      </form>
+      </div><!-- /formArea -->
+    </div>
+  </section>
+
+  <!-- 占星術とは -->
+  <section id="astrology">
+    <span class="section-label">WHAT IS ASTROLOGY</span>
+    <h2 class="section-title">占星術とは</h2>
+    <div class="profile-card fade-in" style="text-align:left;">
+      <p class="profile-text">
+        占星術とは、<em>惑星の動きと地球上の出来事・人の運勢の関係を読み解く学問</em>です。数千年前から世界中で受け継がれてきた、宇宙の法則に基づいた知恵です。<br><br>
+        太陽・月・水星・金星・火星・木星・土星など、それぞれの惑星には固有の意味があります。それらがどの星座に位置し、どう動いているかによって、私たちの日常生活や感情・仕事・恋愛にまで影響が出ます。<br><br>
+        <em>「今週なんとなくうまくいかない」「急に気力がわいてきた」</em>——そういった感覚は、星の配置と無関係ではありません。<br><br>
+        わたしが使うのは<em>ホールサイン法</em>という手法。12星座それぞれに惑星がどのエリアに入っているかを正確に読み取り、あなたの運勢を具体的にお伝えします…ふふふ
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <span class="section-label">FAQ</span>
+    <h2 class="section-title">よくある質問</h2>
+
+    <ul class="faq-list fade-in">
+      <li class="faq-item">
+        <div class="faq-q">どんな占術を使っていますか？</div>
+        <div class="faq-a">西洋占星術（ホールサイン法）を使用しています。惑星の位置と動きから、あなたの星座への影響を読み解きます。11年間学び続けてきた手法です。</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">個別診断の料金はいくらですか？</div>
+        <div class="faq-a">現在は料金をいただいておりません…ホーッホッホ。まだ修行中の身ゆえ、無料での診断となります。ただし、一件一件の診断には相応の時間を要するため、すべての方の診断をお受けできるとは限りませんことをご承知おきください。お早めにお申し込みを。</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">出生時間がわかりません</div>
+        <div class="faq-a">出生時間がわからない場合でも診断可能です。ただし、出生時間があると精度が上がります。母子手帳や親御さんに確認できる場合はぜひご確認ください。</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">週間占いはどこで読めますか？</div>
+        <div class="faq-a">noteにて毎週公開しています。Threadsでは無料の要約版も投稿しています。まずはThreadsをフォローしてみてください。</div>
+      </li>
+      <li class="faq-item">
+        <div class="faq-q">返信にどれくらいかかりますか？</div>
+        <div class="faq-a">個別診断のお申し込み後、5営業日以内にご登録のメールアドレス宛にご連絡いたします…ホーホッホホ。</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-logo">🔮</div>
+    <p class="footer-name">フリーザ課長の占い館</p>
+    <p class="footer-tagline">宇宙第7本部　地球専門課所属</p>
+    <div class="footer-links">
+      <a href="https://www.threads.net/@frieza_jr.manager" target="_blank" rel="noopener">Threads</a>
+      <a href="https://note.com/frieza_manager" target="_blank" rel="noopener">note</a>
+      <a href="#consultation">個別診断</a>
+    </div>
+    <p class="footer-copy">© 2026 フリーザ課長の占い館</p>
+  </footer>
+
+  <!-- フロートCTA -->
+  <div class="float-cta" id="floatCta">
+    <a href="#consultation" class="btn btn-primary btn-block">✨ 個別診断を申し込む</a>
+  </div>
+
+  <script>
+    // 星を生成
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      star.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        --d: ${2 + Math.random() * 4}s;
+        --delay: ${Math.random() * 4}s;
+        --min-op: ${0.1 + Math.random() * 0.3};
+      `;
+      starsContainer.appendChild(star);
+    }
+
+    // スクロールフェードイン
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // フロートCTA
+    const floatCta = document.getElementById('floatCta');
+    window.addEventListener('scroll', () => {
+      floatCta.classList.toggle('show', window.scrollY > 400);
+    });
+
+    // FAQアコーディオン
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // フォーム送信
+    const form = document.getElementById('consultForm');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        fetch('https://docs.google.com/forms/d/e/1FAIpQLSeMJJJiwlBIPEoJbtlORjUQWrJzFzbWJ5jqbwhHwCGOfqO-6w/formResponse', {
+          method: 'POST',
+          body: formData,
+          mode: 'no-cors'
+        }).finally(() => {
+          form.style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+          document.getElementById('formSuccess').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    // スムーススクロール
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
